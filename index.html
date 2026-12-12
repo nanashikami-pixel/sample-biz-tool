@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7f6">
+  <title>売上・経費 自動集計デモ | Ledgerly</title>
+  <meta name="description" content="スプレッドシートの手作業集計を自動化するイメージを体験できる架空サンプルデモです。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23059669%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-size=%2720%27 font-family=%27sans-serif%27 font-weight=%27700%27 text-anchor=%27middle%27 fill=%27white%27%3EL%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="privacy-banner">※本ページはポートフォリオ用の架空サンプルデモです（データはブラウザ内のみで動作し、外部送信されません）</div>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="Ledgerly ホーム"><span class="brand-mark" aria-hidden="true">L</span><span>ledgerly<span class="brand-dot">.</span></span></a>
+    <div class="header-meta"><span class="live-dot" aria-hidden="true"></span> インタラクティブデモ <span class="header-divider" aria-hidden="true"></span> 2026年度サンプル</div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>集計の時間を、<br><span>お店の時間に。</span></h1>
+        <p>Excel・スプレッドシートの手作業集計を自動化するとどうなるか、そのまま触れるデモ。<br class="desktop-break">入力から月次レポートまで、毎月の作業をすっきりシンプルに。</p>
+        <a class="hero-link" href="#dashboard">デモを操作する <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
+        <div class="visual-card visual-main">
+          <div class="visual-card-head"><span aria-hidden="true" class="mini-icon">↗</span><span>集計イメージ</span><span class="visual-period">2026年12月</span></div>
+          <strong>売上・経費を自動集計</strong>
+          <div class="visual-trend"><span>月次集計</span></div>
+          <svg viewBox="0 0 330 72" role="presentation"><path class="spark-fill" d="M0 58 C30 54 40 42 65 47 S100 30 128 36 S160 18 190 27 S230 12 250 20 S285 4 330 8 V72 H0Z"/><path class="spark-line" d="M0 58 C30 54 40 42 65 47 S100 30 128 36 S160 18 190 27 S230 12 250 20 S285 4 330 8"/></svg>
+        </div>
+        <div class="visual-chip chip-top"><span aria-hidden="true">✓</span> 月次集計 完了</div>
+        <div class="visual-chip chip-bottom"><span class="chip-bars" aria-hidden="true">▂▄▆</span> レポート出力</div>
+      </div>
+    </section>
+    <section class="dashboard-section" id="dashboard">
+      <div class="section-heading">
+        <div><div class="section-kicker"><span>事業の状況をひと目で</span><span class="kicker-rule"></span></div><h2>数字が見えると、<span>次が見える。</span></h2></div>
+        <div class="period-label"><span class="period-dot" aria-hidden="true"></span> 集計期間 <strong id="period-label">全期間</strong></div>
+      </div>
+      <div class="kpi-grid">
+        <article class="kpi-card kpi-sales"><div class="kpi-label"><span aria-hidden="true" class="kpi-icon">↗</span>総売上</div><strong id="kpi-sales">¥0</strong><div class="kpi-foot"><span aria-hidden="true" class="kpi-indicator"></span> フィルタ後の合計</div></article>
+        <article class="kpi-card"><div class="kpi-label"><span aria-hidden="true" class="kpi-icon expense-icon">↘</span>総経費</div><strong id="kpi-expense">¥0</strong><div class="kpi-foot"><span aria-hidden="true" class="kpi-indicator neutral"></span> フィルタ後の合計</div></article>
+        <article class="kpi-card"><div class="kpi-label"><span aria-hidden="true" class="kpi-icon profit-icon">＝</span>収支</div><strong id="kpi-profit">¥0</strong><div class="kpi-foot">売上 − 経費</div></article>
+        <article class="kpi-card"><div class="kpi-label"><span aria-hidden="true" class="kpi-icon margin-icon">%</span>利益率</div><strong id="kpi-margin">—</strong><div class="kpi-foot">収支 ÷ 売上</div></article>
+        <article class="kpi-card kpi-count-card"><div class="kpi-label"><span aria-hidden="true" class="kpi-icon count-icon">#</span>件数</div><strong id="kpi-count">0<span class="unit">件</span></strong><div class="kpi-foot">表示中の取引</div></article>
+      </div>
+      <div class="filter-bar">
+        <div class="filter-title"><div><strong>データを絞り込む</strong><small>条件はすべての表示に反映されます</small></div></div>
+        <label>期間<select id="filter-month"><option value="">全期間</option><option value="2026-10">2026年10月</option><option value="2026-11">2026年11月</option><option value="2026-12">2026年12月</option></select></label>
+        <label>種別<select id="filter-type"><option value="">すべて</option><option value="income">売上</option><option value="expense">経費</option></select></label>
+        <label>カテゴリ<select id="filter-category"><option value="">すべて</option></select></label>
+        <label class="keyword-filter">キーワード<input id="filter-keyword" type="search" placeholder="内容・カテゴリを検索"></label>
+        <button type="button" class="btn-reset" id="btn-reset">初期データに戻す <span aria-hidden="true">↺</span></button>
+      </div>
+      <div class="charts-grid">
+        <article class="panel chart-panel"><div class="panel-heading"><div><div class="panel-overline">月別推移</div><h3>売上と経費の推移</h3></div><div class="chart-legend"><span><i class="legend-sales" aria-hidden="true"></i>売上</span><span><i class="legend-expense" aria-hidden="true"></i>経費</span></div></div><p class="sr-only" id="monthly-summary">月ごとの売上と経費を棒グラフで比較します。</p><div id="chart-monthly" class="monthly-chart" aria-label="月別売上と経費" aria-describedby="monthly-summary"></div></article>
+        <article class="panel chart-panel"><div class="panel-heading"><div><div class="panel-overline">カテゴリ別内訳</div><h3>カテゴリ別 取引内訳</h3></div><span class="chart-caption">金額の大きい順</span></div><p class="sr-only" id="category-summary">各カテゴリの取引金額を棒グラフで示します。</p><div id="chart-category" class="category-chart" aria-label="カテゴリ別取引内訳" aria-describedby="category-summary"></div></article>
+      </div>
+      <section class="panel ledger-panel">
+        <div class="panel-heading ledger-heading"><div><div class="panel-overline">取引一覧</div><h3>取引台帳 <span class="ledger-count" id="ledger-count">0件</span></h3></div><button class="btn-csv" id="btn-csv" type="button"><span aria-hidden="true">↓</span> CSVをダウンロード</button></div>
+        <form id="add-form" class="add-form" novalidate>
+          <div class="form-title"><span aria-hidden="true" class="plus-icon">＋</span><strong>取引を追加</strong><small>入力内容はこのブラウザ内だけで処理されます</small></div>
+          <div class="form-fields">
+            <label>日付<input id="f-date" type="date" required></label>
+            <label>種別<select id="f-type"><option value="income">売上</option><option value="expense">経費</option></select></label>
+            <label>カテゴリ<select id="f-category" required></select></label>
+            <label class="desc-field">内容<input id="f-desc" type="text" maxlength="100" placeholder="取引の内容" required></label>
+            <label>金額（円）<input id="f-amount" type="number" min="1" step="1" placeholder="例：12000" required></label>
+            <button class="btn-add" type="submit">追加する <span>＋</span></button>
+          </div>
+          <p class="form-error" id="form-error" role="alert" aria-live="polite"></p>
+        </form>
+        <div class="table-wrap"><table class="ledger-table"><thead><tr><th>日付</th><th>種別</th><th>カテゴリ</th><th>内容</th><th class="amount-head">金額</th><th><span class="sr-only">操作</span></th></tr></thead><tbody id="ledger-body"></tbody></table></div>
+        <div class="empty-state" id="empty-state" hidden><span>⌕</span><strong>条件に一致する取引がありません</strong><small>フィルタを変更するか、新しい取引を追加してください。</small></div>
+      </section>
+      <section class="automation-section">
+        <div class="automation-copy"><div class="section-kicker"><span>入力から集計まで</span><span class="kicker-rule"></span></div><h2>いつもの入力が、<br><span>月次レポートに変わる。</span></h2><p>Googleスプレッドシートに入力するだけ。GASが集計から出力まで自動でつなぎます。</p><div class="flow"><div><span>01</span><strong>入力シート</strong><small>日々の取引を記録</small></div><b>→</b><div><span>02</span><strong>自動集計</strong><small>月別・カテゴリ別</small></div><b>→</b><div><span>03</span><strong>レポート</strong><small>CSV/PDF・メール下書き</small></div></div><p class="privacy-note"><span>◇</span> データはブラウザ内で処理。外部サーバーへの送信はありません。</p></div>
+        <div class="code-panel"><div class="code-top"><div><span class="code-dots"><i></i><i></i><i></i></span><span>Google Apps Script</span></div><button id="btn-copy-gas" type="button" class="btn-copy"><span aria-hidden="true" class="copy-icon">▢</span> コードをコピー</button></div><div class="code-meta"><span>gas-sample.gs</span><span>サンプルコード</span></div><pre class="code-scroll"><code id="gas-code">/**
+ * 月次レポート作成サンプル（Googleスプレッドシート + Google Apps Script）
+ * 「入力」シートの明細（A:日付 B:種別 C:カテゴリ D:内容 E:金額）を集計し、
+ * 「月次集計」シート・CSV・PDF・メール下書きを自動で作成します。
+ * ※架空サンプルです。outputFolderId は自分のフォルダIDに置き換えてください。
+ */
+const CONFIG = {
+  inputSheet: '入力',
+  summarySheet: '月次集計',
+  outputFolderId: 'REPLACE_WITH_FOLDER_ID',
+  timezone: 'Asia/Tokyo',
+};
+
+/** スプレッドシートを開いたときにメニューを追加する */
+function onOpen() {
+  SpreadsheetApp.getUi()
+    .createMenu('月次レポート')
+    .addItem('集計・CSV/PDF出力', 'buildMonthlyReport')
+    .addToUi();
+}
+
+/** メイン処理: 集計 → CSV/PDF出力 → メール下書き作成 */
+function buildMonthlyReport() {
+  const ss = SpreadsheetApp.getActive();
+  const input = ss.getSheetByName(CONFIG.inputSheet);
+  if (!input || input.getLastRow() &lt; 2) {
+    throw new Error('入力シートにデータがありません。');
+  }
+
+  // 1) 明細を読み込み、日付と金額が正しい行だけを対象にする
+  const data = input
+    .getRange(2, 1, input.getLastRow() - 1, 5)
+    .getValues()
+    .filter((r) =&gt; r[0] instanceof Date &amp;&amp; Number(r[4]) &gt; 0);
+
+  // 2) 当月分だけ抽出して売上・経費を集計する
+  const month = Utilities.formatDate(new Date(), CONFIG.timezone, 'yyyy-MM');
+  const selected = data.filter(
+    (r) =&gt; Utilities.formatDate(r[0], CONFIG.timezone, 'yyyy-MM') === month
+  );
+  const totals = selected.reduce(
+    (acc, r) =&gt; {
+      if (r[1] === '売上') acc.sales += Number(r[4]);
+      if (r[1] === '経費') acc.expense += Number(r[4]);
+      return acc;
+    },
+    { sales: 0, expense: 0 }
+  );
+
+  // 3) 「月次集計」シートに結果を書き出す
+  const summary = ss.getSheetByName(CONFIG.summarySheet) || ss.insertSheet(CONFIG.summarySheet);
+  summary.clear();
+  summary.getRange(1, 1, 1, 4).setValues([['月', '売上', '経費', '収支']]);
+  summary
+    .getRange(2, 1, 1, 4)
+    .setValues([[month, totals.sales, totals.expense, totals.sales - totals.expense]]);
+  summary.getRange('B2:D2').setNumberFormat('¥#,##0;[Red]-¥#,##0');
+
+  // 4) CSV（Excel文字化け防止のBOM付き）とPDFをDriveに保存する
+  const folder = DriveApp.getFolderById(CONFIG.outputFolderId);
+  const csvRows = [
+    ['日付', '種別', 'カテゴリ', '内容', '金額'],
+    ...selected.map((r) =&gt; [
+      Utilities.formatDate(r[0], CONFIG.timezone, 'yyyy-MM-dd'),
+      ...r.slice(1),
+    ]),
+  ];
+  const csv = csvRows.map((r) =&gt; r.map(csvEscape).join(',')).join('\r\n');
+  const stamp = month.replace('-', '');
+  folder.createFile(Utilities.newBlob('\uFEFF' + csv, 'text/csv', '月次_' + stamp + '.csv'));
+  folder.createFile(
+    DriveApp.getFileById(ss.getId()).getAs(MimeType.PDF).setName('月次_' + stamp + '.pdf')
+  );
+
+  // 5) 自分宛てのメール下書きを作る（送信はしない）
+  GmailApp.createDraft(
+    Session.getActiveUser().getEmail(),
+    '月次レポート ' + month,
+    '月次集計を作成しました。売上: ' + totals.sales + '円 / 経費: ' + totals.expense + '円'
+  );
+}
+
+/** CSV用エスケープ（RFC4180: 全項目を"で囲み、"は""にする） */
+function csvEscape(v) {
+  const s =
+    v instanceof Date
+      ? Utilities.formatDate(v, CONFIG.timezone, 'yyyy-MM-dd')
+      : String(v == null ? '' : v);
+  return '"' + s.replace(/"/g, '""') + '"';
+}</code></pre><div class="code-foot"><span><i></i> シート「入力」から月次レポートを作成</span><span id="copy-feedback" aria-live="polite"></span></div></div>
+      </section>
+    </section>
+  </main>
+  <footer><a class="brand footer-brand" href="./"><span class="brand-mark" aria-hidden="true">L</span><span>ledgerly<span class="brand-dot">.</span></span></a><span>架空サンプルデモ <span class="footer-sep">·</span> Googleスプレッドシート / GAS 設計解説</span><span class="footer-privacy">※本ページはポートフォリオ用の架空サンプルデモです（データはブラウザ内のみで動作し、外部送信されません）</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
